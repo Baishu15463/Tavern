@@ -37,7 +37,7 @@ public class GameDataManager : MonoBehaviour
             return;
         }
 
-        Debug.Log("数据中心收到物品：" + item.itemName + "，准备加进字典！"); // ★ 加这句
+ 
 
         AddItem(item, 1);
 

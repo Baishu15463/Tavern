@@ -129,4 +129,6 @@ public class PlayerMove : MonoBehaviour
             cookUI.SetActive(!cookUI.activeSelf);
         }
     }
+
+    
 }
