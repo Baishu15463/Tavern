@@ -31,6 +31,8 @@ public class GameDataManager : MonoBehaviour
 
     private void HandleItemGained(ItemData item)
     {
+        Debug.Log("收到物品: " + (item != null ? item.itemName : "null") + " 我的id=" + GetInstanceID() + " frame=" + Time.frameCount);
+
         if (item == null)
         {
             Debug.LogError("大喇叭响了，但传过来的物品是空的！检查菜谱的 Result Dish 有没有拖！");
@@ -47,10 +49,10 @@ public class GameDataManager : MonoBehaviour
     public bool HasIngredients(RecipeData recipe)
     {
         if (recipe == null || recipe.item == null) return false;
-        foreach (ItemData required in recipe.item)
+        Dictionary<int, int> need = CountByID(recipe.item);
+        foreach (KeyValuePair<int, int> pair in need)
         {
-            // itemID 查
-            if (!inventory.ContainsKey(required.itemID) || inventory[required.itemID] <= 0) return false;
+            if (!inventory.ContainsKey(pair.Key) || inventory[pair.Key] < pair.Value) return false;
         }
         return true;
     }
@@ -58,16 +60,28 @@ public class GameDataManager : MonoBehaviour
     public void ConsumeIngredients(RecipeData recipe)
     {
         if (recipe == null || recipe.item == null) return;
-        foreach (ItemData required in recipe.item)
+        Dictionary<int, int> need = CountByID(recipe.item);
+        foreach (KeyValuePair<int, int> pair in need)
         {
-            // itemID 扣
-            if (inventory.ContainsKey(required.itemID))
+            if (inventory.ContainsKey(pair.Key))
             {
-                inventory[required.itemID]--;
-                if (inventory[required.itemID] < 0) inventory[required.itemID] = 0;
+                inventory[pair.Key] -= pair.Value;
+                if (inventory[pair.Key] < 0) inventory[pair.Key] = 0;
             }
         }
         if (onInventoryChanged != null) onInventoryChanged.RaiseEvent();
+    }
+
+    private Dictionary<int, int> CountByID(List<ItemData> items)
+    {
+        Dictionary<int, int> result = new Dictionary<int, int>();
+        foreach (ItemData item in items)
+        {
+            if (item == null) continue;
+            if (result.ContainsKey(item.itemID)) result[item.itemID]++;
+            else result[item.itemID] = 1;
+        }
+        return result;
     }
 
     public void AddItem(ItemData itemData, int amount)

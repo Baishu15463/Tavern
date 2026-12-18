@@ -45,7 +45,7 @@ public class PlayerMove : MonoBehaviour
     void Update()
     {
         OpenBag();
-        OpenCookUI();
+        //OpenCookUI();
         ReadInput();
     }
 
