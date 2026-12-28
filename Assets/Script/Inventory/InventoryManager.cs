@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -24,6 +25,7 @@ public class InventoryManager : MonoBehaviour
 
     private int kitchenPage = 0;
     private List<ItemData> bagItems = new List<ItemData>();
+    
 
     private void Awake() { Instance = this; }
 

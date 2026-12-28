@@ -29,6 +29,10 @@ MonoBehaviour:
     m_Address: Assets/Scenes/GameScene.unity
     m_ReadOnly: 0
     m_SerializedLabels: []
+  - m_GUID: 01997685399e252419f8a243afbe61d8
+    m_Address: Assets/Scenes/ForestMaze.unity
+    m_ReadOnly: 0
+    m_SerializedLabels: []
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: 303f7ea12ab9e394ba4bad1bfe5393c6, type: 2}
   m_SchemaSet:

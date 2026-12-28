@@ -200,10 +200,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   direction: 0
+  roomReadyEvent: {fileID: 11400000, guid: 5a69ad16d02274e4081120ffd6113b05, type: 2}
   room:
   - {fileID: 9147652441895516014, guid: 5e519b6a64aa49e4e96105a5f5aa8c91, type: 3}
   numberOfRooms: 10
+  maxTryCount: 30
   generatorPoint: {fileID: 172824103}
   offsetX: 30
   offsetY: 22
+  roomLayer:
+    serializedVersion: 2
+    m_Bits: 128
   rooms: []
