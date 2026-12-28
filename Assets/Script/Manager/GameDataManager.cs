@@ -12,6 +12,7 @@ public class GameDataManager : MonoBehaviour
     [Header("事件通道")]
     public OnItemChangeSO onItemGained;
     public OnInventoryChangeSO onInventoryChanged;
+    
 
     private void Awake()
     {

@@ -24,6 +24,7 @@ public class SceneLoader : MonoBehaviour
 
     [Header("¹ã²¥")]
     public VoidEventSO afterSceneLoadedEvent;
+    public FadeEventSO fadeEvent;
 
     private void Awake()
     {
@@ -86,7 +87,8 @@ public class SceneLoader : MonoBehaviour
     {
         if (fadeScreen)
         {
-            //TODO: Implement fade out effect here
+            //±äºÚ
+            fadeEvent.FadeIn(fadeDuration);
         }
         yield return new WaitForSeconds(fadeDuration);
         //Ð¶ÔØ³¡¾°
@@ -111,6 +113,7 @@ public class SceneLoader : MonoBehaviour
         if (fadeScreen)
         {
             //TODO: 
+            fadeEvent.FadeOut(fadeDuration);
         }
         isLoading = false;
 

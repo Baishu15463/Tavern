@@ -10,12 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 038e0c76c25a9e14cb196451748a1666, type: 3}
-  m_Name: "\u756A\u8304\u7092\u86CB"
+  m_Name: "102-\u4ec0\u9526\u7092\u996d"
   m_EditorClassIdentifier: 
-  recipeName: "\u756A\u8304\u7092\u86CB"
-  basePrice: 45
+  recipeName: "\u4ec0\u9526\u7092\u996d"
+  basePrice: 35
   item:
-  - {fileID: 11400000, guid: a07958f246484004a9a0713f4bd7e0e3, type: 2}
+  - {fileID: 11400000, guid: 45657458cb7f4f29a511505921aa4a2f, type: 2}
   - {fileID: 11400000, guid: 6617a0d7beb0038408479b94db45bc30, type: 2}
-  icon: {fileID: -472113930, guid: 6799506c29d98314997890af218b34d6, type: 3}
-  resultDish: {fileID: 11400000, guid: 09dcaa420b630b74780c139c9a2c78b7, type: 2}
+  - {fileID: 11400000, guid: 7545e068ef8d40eb934a329aa5952f6f, type: 2}
+  icon: {fileID: 374395672, guid: ccabcf764ad5cee498b00e85e968bd8c, type: 3}
+  resultDish: {fileID: 11400000, guid: 17c30a8414685e64aa02a069da632f04, type: 2}

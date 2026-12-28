@@ -9,11 +9,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 038e0c76c25a9e14cb196451748a1666, type: 3}
-  m_Name: "\u714E\u86CB"
+  m_Script: {fileID: 11500000, guid: 4d7482ecb2746f940923a9280c7ac396, type: 3}
+  m_Name: "19_\u756A\u8304"
   m_EditorClassIdentifier: 
-  recipeName: "\u714E\u86CB"
-  basePrice: 10
-  item:
-  - {fileID: 11400000, guid: 6617a0d7beb0038408479b94db45bc30, type: 2}
-  icon: {fileID: 0}
+  itemID: 19
+  itemName: "\u756A\u8304"
+  itemInfo: "\u4E00\u4E2A\u7EA2\u7EA2\u7684\u756A\u8304"
+  image: {fileID: 576775568, guid: ccabcf764ad5cee498b00e85e968bd8c, type: 3}
+  price: 10

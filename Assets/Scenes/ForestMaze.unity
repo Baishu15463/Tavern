@@ -203,7 +203,9 @@ MonoBehaviour:
   roomReadyEvent: {fileID: 11400000, guid: 5a69ad16d02274e4081120ffd6113b05, type: 2}
   room:
   - {fileID: 9147652441895516014, guid: 5e519b6a64aa49e4e96105a5f5aa8c91, type: 3}
-  numberOfRooms: 10
+  specialRoomPrefab: {fileID: 9147652441895516014, guid: 20b1c5ac5ba207948962e3857d1375c9, type: 3}
+  specialRoomIndex: -1
+  numberOfRooms: 2
   maxTryCount: 30
   generatorPoint: {fileID: 172824103}
   offsetX: 30

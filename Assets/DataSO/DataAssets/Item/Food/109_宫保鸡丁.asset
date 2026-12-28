@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d7482ecb2746f940923a9280c7ac396, type: 3}
+  m_Name: "109_\u5bab\u4fdd\u9e21\u4e01"
+  m_EditorClassIdentifier: 
+  itemID: 109
+  itemName: "\u5bab\u4fdd\u9e21\u4e01"
+  itemInfo: "\u9178\u751c\u5fae\u8fa3\u3001\u9e21\u4e01\u6ed1\u5ae9\u7684\u5bab\u4fdd\u9e21\u4e01"
+  image: {fileID: 1440923612, guid: ccabcf764ad5cee498b00e85e968bd8c, type: 3}
+  price: 55

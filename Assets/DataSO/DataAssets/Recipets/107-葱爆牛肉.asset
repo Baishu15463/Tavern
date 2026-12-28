@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 038e0c76c25a9e14cb196451748a1666, type: 3}
+  m_Name: "107-\u8471\u7206\u725b\u8089"
+  m_EditorClassIdentifier: 
+  recipeName: "\u8471\u7206\u725b\u8089"
+  basePrice: 60
+  item:
+  - {fileID: 11400000, guid: 63348fc416974a9c9cba8b55a1c800dc, type: 2}
+  - {fileID: 11400000, guid: c06768bbbe4aed64a980c60adf41310f, type: 2}
+  icon: {fileID: -608078748, guid: ccabcf764ad5cee498b00e85e968bd8c, type: 3}
+  resultDish: {fileID: 11400000, guid: a26494e55ede4753b51adc8736c9560d, type: 2}
