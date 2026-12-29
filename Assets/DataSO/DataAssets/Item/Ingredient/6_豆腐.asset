@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4d7482ecb2746f940923a9280c7ac396, type: 3}
-  m_Name: "6_\u8c46\u8150"
+  m_Name: "6_\u8C46\u8150"
   m_EditorClassIdentifier: 
   itemID: 6
-  itemName: "\u8c46\u8150"
-  itemInfo: "\u4e00\u5757\u767d\u5ae9\u7684\u8c46\u8150"
-  image: {fileID: -2080106899, guid: ccabcf764ad5cee498b00e85e968bd8c, type: 3}
+  itemName: "\u8C46\u8150"
+  itemInfo: "\u4E00\u5757\u767D\u5AE9\u7684\u8C46\u8150"
+  image: {fileID: 932147988, guid: ccabcf764ad5cee498b00e85e968bd8c, type: 3}
   price: 8

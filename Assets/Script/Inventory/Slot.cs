@@ -7,7 +7,7 @@ public class Slot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     public ItemData slotItem;
     public Image slotImage;
-    public Text slotIndex;
+    public TMP_Text slotIndex;
 
     // 鼠标移入时触发
     public void OnPointerEnter(PointerEventData eventData)

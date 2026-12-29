@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemID: 8
   itemName: "\u9752\u6912"
-  itemInfo: "\u4e00\u4e2a\u8106\u5ae9\u7684\u9752\u6912"
-  image: {fileID: 838044622, guid: ccabcf764ad5cee498b00e85e968bd8c, type: 3}
+  itemInfo: "\u4E00\u4E2A\u8106\u5AE9\u7684\u9752\u6912"
+  image: {fileID: 196634598, guid: ccabcf764ad5cee498b00e85e968bd8c, type: 3}
   price: 8
