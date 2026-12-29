@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class PlayerMove : MonoBehaviour
+public class PlayerMove : Character
 {
     [Header("移动设置")]
     [SerializeField] private float moveSpeed = 5f;
@@ -28,8 +28,10 @@ public class PlayerMove : MonoBehaviour
     bool isBagOpen = false;
     private bool isMoving;
 
-    private void Awake()
+    protected override void Awake()
     {
+        base.Awake();   // Character：初始化生命、耐力等
+
         rb = GetComponent<Rigidbody2D>();
         if (rb == null && useRigidbody)
         {
@@ -42,8 +44,9 @@ public class PlayerMove : MonoBehaviour
             animator = GetComponent<Animator>();
     }
 
-    void Update()
+    protected override void Update()
     {
+        base.Update();  // Character：受击无敌计时、耐力恢复
         OpenBag();
         //OpenCookUI();
         ReadInput();
