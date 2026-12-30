@@ -14,7 +14,8 @@ public enum EnemyState
 
 /// <summary>
 /// 敌人基类：负责状态机骨架 + 所有敌人通用的能力
-/// （移动与房间约束、朝向、扇形感知、受击击退与硬直、死亡、攻击结算、计时器、调试绘制）。
+/// （移动与房间约束、朝向、扇形感知、受击击退与硬直、死亡、计时器、调试绘制）。
+/// 攻击判定不在这里：需要攻击的敌人挂通用 Attack 组件（2D 触发器）并在自己的攻击状态里调用。
 /// 某个敌人具体的玩法逻辑写在它自己的 BaseState 子类里，通过 SwitchState(枚举) 切换。
 /// </summary>
 [RequireComponent(typeof(Rigidbody2D))]
@@ -43,17 +44,15 @@ public abstract class Enemy : Character
     [Tooltip("受击者没有特别指定击退力时使用的默认击退力")]
     [SerializeField] protected float hurtForce = 4f;
 
-    [Header("攻击（后续敌人使用）")]
-    [SerializeField] protected float attackDamage = 1f;
-    [SerializeField] protected float attackRange = 1f;
-    [SerializeField] protected float attackKnockback = 3f;
-    [SerializeField] protected float attackCooldown = 1f;
-
     [Header("房间约束")]
     [Tooltip("巡逻 / 追击时与房间可行走边缘保持的距离")]
     [SerializeField] protected float roomEdgePadding = 1f;
     [Tooltip("不在任何房间下时使用的兜底巡逻范围（把敌人手动摆在场景里测试时用）")]
     [SerializeField] protected Vector2 fallbackRoomHalfSize = new Vector2(4f, 3f);
+
+    [Header("接触伤害")]
+    [Tooltip("子物体上的 Attack 组件（ContactAttack）。敌人存活期间保持常驻开启，碰到角色就扣血击退；留空自动取子物体")]
+    [SerializeField] protected Attack contactAttack;
 
     [Header("调试")]
     [SerializeField] protected bool drawGizmos = true;
@@ -77,7 +76,6 @@ public abstract class Enemy : Character
     protected Transform attacker;
     protected bool isHurt;
     protected float hurtTimer;
-    protected float attackCooldownTimer;
 
     // 状态
     protected BaseState currentState;
@@ -90,7 +88,6 @@ public abstract class Enemy : Character
     private Rect roomRect;
     private Color originalColor = Color.white;
     private bool originalColorCached;
-    private readonly Collider2D[] overlapBuffer = new Collider2D[8];
 
     #region 只读属性（给状态类访问参数）
     public float WalkSpeed => walkSpeed;
@@ -98,13 +95,11 @@ public abstract class Enemy : Character
     public float ViewDistance => viewDistance;
     public float ViewAngle => viewAngle;
     public float HurtTime => hurtTime;
-    public float AttackRange => attackRange;
     public Rigidbody2D Body => rb;
     public Collider2D BodyCollider => bodyCollider;
     public Transform Target => target;
     public Vector2 TargetPosition => targetPosition;
     public bool IsHurt => isHurt;
-    public bool CanAttack => attackCooldownTimer <= 0f;
     public Rect RoomRect => roomRect;
     #endregion
 
@@ -121,11 +116,17 @@ public abstract class Enemy : Character
         rb.freezeRotation = true;
 
         roomRect = BuildRoomRect();
+
+        if (contactAttack == null) contactAttack = GetComponentInChildren<Attack>(true);
+
         InitStates();
     }
 
     protected virtual void Start()
     {
+        // 接触伤害：子物体上的触发器从生成开始一直接触判定
+        if (contactAttack != null) contactAttack.ActivatePersistent();
+
         FindTarget();
         SwitchState(initialState);
     }
@@ -286,9 +287,6 @@ public abstract class Enemy : Character
             hurtTimer -= Time.deltaTime;
             if (hurtTimer <= 0f) isHurt = false;
         }
-
-        if (attackCooldownTimer > 0f)
-            attackCooldownTimer -= Time.deltaTime;
     }
 
     #endregion
@@ -343,41 +341,8 @@ public abstract class Enemy : Character
     protected override void Die()
     {
         base.Die();                           // IsDead = true, 触发 OnDied
+        if (contactAttack != null) contactAttack.DeactivatePersistent();
         SwitchState(EnemyState.Dead);         // 死亡表现交给 DeadState
-    }
-
-    #endregion
-
-    #region 攻击结算（留给后续会攻击的敌人）
-
-    /// <summary>
-    /// 对以 center 为圆心、radius 为半径内所有 Character（不含自己和其他敌人）结算一次伤害，命中后进入攻击冷却。
-    /// 后续写 AttackState 时，在攻击动画的判定帧调用它即可。
-    /// </summary>
-    protected virtual bool DealDamageInCircle(Vector2 center, float radius)
-    {
-        if (IsDead || attackCooldownTimer > 0f) return false;
-
-        int count = Physics2D.OverlapCircleNonAlloc(center, radius, overlapBuffer);
-        bool hitAny = false;
-
-        for (int i = 0; i < count; i++)
-        {
-            Collider2D col = overlapBuffer[i];
-            if (col == null) continue;
-
-            Character character = col.GetComponentInParent<Character>();
-            if (character == null || character == this || character is Enemy || character.IsDead) continue;
-
-            Vector2 dir = (Vector2)character.transform.position - center;
-            dir = dir.sqrMagnitude < 0.000001f ? facingDir : dir.normalized;
-
-            DamageInfo info = new DamageInfo(attackDamage, transform, col.ClosestPoint(center), dir, attackKnockback);
-            if (character.OnTakeDamage(info)) hitAny = true;
-        }
-
-        if (hitAny) attackCooldownTimer = attackCooldown;
-        return hitAny;
     }
 
     #endregion

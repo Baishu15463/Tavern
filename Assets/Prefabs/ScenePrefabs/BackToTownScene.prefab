@@ -2795,7 +2795,7 @@ MonoBehaviour:
   - {fileID: 6344576283396486001, guid: d0afd36b7200428dad2219c73da07be0, type: 3}
   - {fileID: 6220966547437349260, guid: d83379fb974741d38caef0bf4d7be938, type: 3}
   minDistanceBetweenSpawns: 1.5
-  enableEnemies: 1
-  enemyCountRange: {x: 1, y: 3}
+  enableEnemies: 0
+  enemyCountRange: {x: 0, y: 2}
   enemyPrefabs:
   - {fileID: 100000, guid: c5814d95588d4d8d930ca5beef6ed9dd, type: 3}

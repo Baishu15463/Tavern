@@ -347,8 +347,7 @@ GameObject:
   - component: {fileID: 239013570}
   - component: {fileID: 239013573}
   - component: {fileID: 239013572}
-  - component: {fileID: 239013574}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -415,11 +414,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 239013565}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.12, y: 1.13, z: 0}
+  m_LocalPosition: {x: -1.669, y: 1.138, z: 0}
   m_LocalScale: {x: 0.8, y: 0.8, z: 0.8}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2051908376}
+  - {fileID: 1817032158}
   m_Father: {fileID: 0}
   m_RootOrder: 7
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -520,32 +520,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   interactTag: Interactable
   showF: {fileID: 2051908375}
---- !u!61 &239013574
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 239013565}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: 0.00000011920929, y: 0.5723962}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0}
-    oldSize: {x: 2, y: 3}
-    newSize: {x: 2, y: 3}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  serializedVersion: 2
-  m_Size: {x: 1.1693094, y: 1.1447924}
-  m_EdgeRadius: 0
 --- !u!1 &239413802
 GameObject:
   m_ObjectHideFlags: 0
@@ -563,7 +537,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &239413803
 RectTransform:
   m_ObjectHideFlags: 0
@@ -778,7 +752,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 519420028}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.12, y: 1.13, z: -10}
+  m_LocalPosition: {x: -1.669, y: 1.138, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1255,7 +1229,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &904445663
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1916,7 +1890,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1258760991}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.12, y: 1.13, z: -10}
+  m_LocalPosition: {x: -1.669, y: 1.138, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2864,6 +2838,129 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1805897841}
   m_CullTransparentMesh: 1
+--- !u!1 &1817032157
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1817032158}
+  - component: {fileID: 1817032160}
+  - component: {fileID: 1817032159}
+  - component: {fileID: 1817032161}
+  m_Layer: 0
+  m_Name: AttackHitbox
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1817032158
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1817032157}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 239013567}
+  m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1817032159
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1817032157}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92b9dee681c66e747944a4a18dce7e13, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  damage: 1
+  knockbackForce: 3
+  targetMask:
+    serializedVersion: 2
+    m_Bits: 64
+  activeDuration: 0.15
+  cooldown: 0.5
+  hitEachTargetOnce: 1
+  showGizmos: 1
+--- !u!60 &1817032160
+PolygonCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1817032157}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: 0, y: 0}
+      - {x: 1.2618682, y: -1.8021345}
+      - {x: 1.468517, y: -1.6381263}
+      - {x: 1.6540476, y: -1.4505608}
+      - {x: 1.8157919, y: -1.2421352}
+      - {x: 1.9514238, y: -1.0158469}
+      - {x: 2.058993, y: -0.7749501}
+      - {x: 2.1369526, y: -0.522909}
+      - {x: 2.1841813, y: -0.263348}
+      - {x: 2.2, y: 0}
+      - {x: 2.1841813, y: 0.263348}
+      - {x: 2.1369526, y: 0.522909}
+      - {x: 2.058993, y: 0.7749501}
+      - {x: 1.9514238, y: 1.0158469}
+      - {x: 1.8157919, y: 1.2421352}
+      - {x: 1.6540476, y: 1.4505608}
+      - {x: 1.468517, y: 1.6381263}
+      - {x: 1.2618682, y: 1.8021345}
+--- !u!114 &1817032161
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1817032157}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8710d4393a9549f79b2c302313d993b2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  attackKey: 32
+  radius: 2.2
+  innerRadiusRatio: 0.35
+  angle: 110
+  arcSegments: 16
+  visualDuration: 0.2
+  innerColor: {r: 0.55, g: 0.85, b: 1, a: 0.15}
+  outerColor: {r: 1, g: 1, b: 1, a: 1}
+  sweepAngle: 30
+  startScale: 0.85
+  endScale: 1.08
+  sortingLayerName: player
+  sortingOrder: 10
 --- !u!1 &1936248465
 GameObject:
   m_ObjectHideFlags: 0
