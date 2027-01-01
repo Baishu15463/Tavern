@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 6041655816386994183}
   - component: {fileID: 6041655816386994184}
   m_Layer: 0
-  m_Name: "\u8c46\u8150"
+  m_Name: "\u8C46\u8150"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -75,7 +75,7 @@ SpriteRenderer:
   m_SortingLayerID: 1713905437
   m_SortingLayer: 3
   m_SortingOrder: 0
-  m_Sprite: {fileID: -2080106899, guid: ccabcf764ad5cee498b00e85e968bd8c, type: 3}
+  m_Sprite: {fileID: 932147988, guid: ccabcf764ad5cee498b00e85e968bd8c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -103,7 +103,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.01, y: 0.55}
+    oldSize: {x: 0.8, y: 0.72}
     newSize: {x: 1.01, y: 0.55}
     adaptiveTilingThreshold: 0.5
     drawMode: 0

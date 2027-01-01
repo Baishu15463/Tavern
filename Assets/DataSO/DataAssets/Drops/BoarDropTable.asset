@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 100b7adcaa2e4214a1e1f73a0316b9ac, type: 3}
+  m_Name: BoarDropTable
+  m_EditorClassIdentifier: 
+  entries:
+  - prefab: {fileID: 6918533192000967958, guid: a592db93c9b549d0b5143be89a766f9a, type: 3}
+    weight: 1
+    countRange: {x: 1, y: 2}
+  - prefab: {fileID: 6685938717195110917, guid: 83e96d20c53645ada650075ad8209fb4, type: 3}
+    weight: 1
+    countRange: {x: 1, y: 2}
+  - prefab: {fileID: 6155405443464186949, guid: 03dad2331fb2433bb6cd96a991e6e476, type: 3}
+    weight: 1
+    countRange: {x: 1, y: 2}
+  rollCountRange: {x: 1, y: 1}
