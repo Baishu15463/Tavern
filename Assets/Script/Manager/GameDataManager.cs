@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using System.Collections.Generic;
 
@@ -12,6 +13,10 @@ public class GameDataManager : MonoBehaviour
     [Header("事件通道")]
     public OnItemChangeSO onItemGained;
     public OnInventoryChangeSO onInventoryChanged;
+
+    /// <summary>金币变化时广播：(当前金币)。所有 AddMoney / RemoveMoney / SetMoney 都会触发，UI 订阅它刷新显示。</summary>
+    public event Action<int> OnMoneyChanged;
+    public int Money => money;
     
 
     private void Awake()
@@ -100,6 +105,30 @@ public class GameDataManager : MonoBehaviour
         return inventory.ContainsKey(item.itemID) ? inventory[item.itemID] : 0;
     }
 
-    public void AddMoney(int amount) { money += amount; }
-    public bool RemoveMoney(int amount) { if (money >= amount) { money -= amount; return true; } return false; }
+    /// <summary>获得金币：amount <= 0 时忽略；成功后广播 OnMoneyChanged。</summary>
+    public void AddMoney(int amount)
+    {
+        if (amount <= 0) return;
+        money += amount;
+        OnMoneyChanged?.Invoke(money);
+    }
+
+    /// <summary>花费金币：余额不足返回 false 且不改变、不广播；成功扣钱并广播 OnMoneyChanged。</summary>
+    public bool RemoveMoney(int amount)
+    {
+        if (amount <= 0) return true;
+        if (money < amount) return false;
+        money -= amount;
+        OnMoneyChanged?.Invoke(money);
+        return true;
+    }
+
+    /// <summary>直接设置金币数（读档 / 重置用），不低于 0；值有变化才广播。</summary>
+    public void SetMoney(int value)
+    {
+        value = Mathf.Max(0, value);
+        if (value == money) return;
+        money = value;
+        OnMoneyChanged?.Invoke(money);
+    }
 }

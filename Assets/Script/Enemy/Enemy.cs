@@ -1,5 +1,7 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 /// <summary>敌人的状态枚举，SwitchState 用它 + switch 找到对应状态对象。</summary>
 public enum EnemyState
@@ -53,6 +55,14 @@ public abstract class Enemy : Character
     [Header("接触伤害")]
     [Tooltip("子物体上的 Attack 组件（ContactAttack）。敌人存活期间保持常驻开启，碰到角色就扣血击退；留空自动取子物体")]
     [SerializeField] protected Attack contactAttack;
+
+    [Header("掉落物")]
+    [Tooltip("死亡时从列表里随机掉一种，列表填可掉落的物品预制体（比如各种肉）")]
+    [SerializeField] protected List<GameObject> dropPrefabs = new List<GameObject>();
+    [Tooltip("每次掉落的数量范围（含两端）")]
+    [SerializeField] protected Vector2Int dropCountRange = new Vector2Int(1, 2);
+    [Tooltip("掉落物相对死亡点的随机偏移半径，0 表示全部叠在同一点")]
+    [SerializeField] protected float dropScatterRadius = 0.6f;
 
     [Header("调试")]
     [SerializeField] protected bool drawGizmos = true;
@@ -341,8 +351,41 @@ public abstract class Enemy : Character
     protected override void Die()
     {
         base.Die();                           // IsDead = true, 触发 OnDied
+        SpawnDrops();                         // 死亡瞬间在死亡位置生成掉落物
         if (contactAttack != null) contactAttack.DeactivatePersistent();
         SwitchState(EnemyState.Dead);         // 死亡表现交给 DeadState
+    }
+
+    /// <summary>
+    /// 掉落物生成：从 dropPrefabs 随机选一种，按 dropCountRange 随机数量，在死亡位置附近散开生成。
+    /// 掉落物是独立对象（不是敌人的子物体），所以敌人随后被销毁不会影响它；
+    /// 为了切换场景/卸载房间时不残留，会把它挂到敌人的父节点（房间根节点）下或移到敌人所在场景。
+    /// </summary>
+    protected virtual void SpawnDrops()
+    {
+        if (dropPrefabs == null || dropPrefabs.Count == 0) return;
+
+        GameObject prefab = dropPrefabs[Random.Range(0, dropPrefabs.Count)];
+        if (prefab == null) return;
+
+        int count = Random.Range(dropCountRange.x, dropCountRange.y + 1);
+        if (count <= 0) return;
+
+        for (int i = 0; i < count; i++)
+        {
+            Vector2 offset = dropScatterRadius > 0f
+                ? Random.insideUnitCircle * dropScatterRadius
+                : Vector2.zero;
+            Vector2 pos = (Vector2)transform.position + offset;
+
+            GameObject drop = Instantiate(prefab, pos, Quaternion.identity);
+
+            // Instantiate 出来的对象默认落在 active scene；挂到父节点 / 移到本对象所在场景，保证随房间一起卸载
+            if (transform.parent != null)
+                drop.transform.SetParent(transform.parent, true);
+            else
+                SceneManager.MoveGameObjectToScene(drop, gameObject.scene);
+        }
     }
 
     #endregion

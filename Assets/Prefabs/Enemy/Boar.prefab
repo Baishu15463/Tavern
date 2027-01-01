@@ -192,6 +192,12 @@ MonoBehaviour:
   roomEdgePadding: 1
   fallbackRoomHalfSize: {x: 4, y: 3}
   drawGizmos: 1
+  dropPrefabs:
+  - {fileID: 6918533192000967958, guid: a592db93c9b549d0b5143be89a766f9a, type: 3}
+  - {fileID: 6685938717195110917, guid: 83e96d20c53645ada650075ad8209fb4, type: 3}
+  - {fileID: 6155405443464186949, guid: 03dad2331fb2433bb6cd96a991e6e476, type: 3}
+  dropCountRange: {x: 1, y: 2}
+  dropScatterRadius: 0.6
   idleTimeMin: 1
   idleTimeMax: 2.5
   idleChanceOnArrive: 0.55
